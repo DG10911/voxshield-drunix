@@ -1,0 +1,1 @@
+{ "index": { "fields": ["verdict", "language", "notarisedAt"] }, "ddoc": "indexVerdictLangTimeDoc", "name": "indexVerdictLangTime", "type": "json" }

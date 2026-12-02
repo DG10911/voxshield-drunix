@@ -1,0 +1,12 @@
+[
+  {
+    "name": "voxshieldSignals",
+    "policy": "OR('BankAMSP.member','BankBMSP.member','BankCMSP.member')",
+    "requiredPeerCount": 1,
+    "maxPeerCount": 3,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": { "signaturePolicy": "OR('BankAMSP.member','BankBMSP.member','BankCMSP.member')" }
+  }
+]

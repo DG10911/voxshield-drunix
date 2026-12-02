@@ -1,0 +1,16 @@
+{
+  "name": "voxshield-registry",
+  "version": "0.1.0",
+  "description": "VoxShield on DRUNIX: verifiable voice-deepfake evidence and fraud-signal registry (Hyperledger Fabric chaincode)",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "node --test test/registry.test.js"
+  },
+  "dependencies": {
+    "fabric-contract-api": "2.5.8",
+    "fabric-shim": "2.5.8"
+  },
+  "license": "Apache-2.0"
+}

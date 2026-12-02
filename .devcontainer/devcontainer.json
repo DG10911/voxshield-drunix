@@ -1,0 +1,11 @@
+{
+  "name": "VoxShield on DRUNIX",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/go:1": { "version": "1.23" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y jq make gcc",
+  "hostRequirements": { "cpus": 4, "memory": "8gb", "storage": "32gb" }
+}

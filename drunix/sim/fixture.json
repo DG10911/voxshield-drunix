@@ -1,0 +1,24 @@
+{
+ "note": "Fingerprints of real Gnani Timbre AI voices (phone-channel XLS-R layers 3-6). No audio is included. The Bank B call is the closest other-sentence clip of the same voice, picked for the demo; measured overall: 62% of same-voice re-uses are found at ~1% false matches.",
+ "calls": [
+  {
+   "bank": "BankAMSP",
+   "file": "hi_t00_v3_shivani.wav",
+   "fp": "38db9458094b27150748c1c853246b301acd6c1af6a28f86aac6472dbb70cf7c"
+  },
+  {
+   "bank": "BankBMSP",
+   "file": "hi_t02_v3_shivani.wav",
+   "fp": "b89b1e590a0aa79d07484bcb56222a339ae96a0ecee2a6a6ae446631b3588730"
+  },
+  {
+   "bank": "BankCMSP",
+   "file": "ta_t04_v3_avinash.wav",
+   "fp": "388fc38d229243bec6aa76ddc437e0c2b7b3bc6bce91f4df1ac534f114fed93b"
+  }
+ ],
+ "distances": {
+  "A_B_same_voice": 57,
+  "A_C_different_voice": 130
+ }
+}

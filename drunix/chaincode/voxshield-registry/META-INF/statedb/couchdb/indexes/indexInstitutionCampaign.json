@@ -1,0 +1,1 @@
+{ "index": { "fields": ["institution", "campaign", "notarisedAt"] }, "ddoc": "indexInstitutionCampaignDoc", "name": "indexInstitutionCampaign", "type": "json" }
