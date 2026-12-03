@@ -1,0 +1,25 @@
+
+VoxShield on DRUNIX · consortium simulation (synthetic scenario, real chaincode)
+
+NPCI       │ Consortium policy v1: members BankAMSP, BankBMSP, BankCMSP; regulator RegulatorMSP; only SYNTHETIC ≥ 0.7 is shared
+Banks A-C  │ Each registers its on-prem VoxShield engine: signing key + model hash + calibration version
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank A     │ Call in Hindi, "son needs money urgently". VoxShield on-prem verdict: SYNTHETIC (0.91)
+DRUNIX     │ Verdict notarised · record 4c16f2814dd36d59 · tx 96116d9f7ea5f80a · hash d6f1050a2ff40d0f… (no audio, no phone number)
+DRUNIX     │ Attack signal 3e66310886b1026eeb0f798e shared with member banks (voice fingerprint in a private collection)
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank B     │ New call, different words, same cloned voice. Bank B asks the registry before acting…
+DRUNIX     │ MATCH · similarity 0.777 · first seen 2026-11-20T10:06:00.000Z by another member bank · campaign "fake-relative-urgent-money"
+Bank B     │ → step-up verification + agent alert before any UPI transfer. Protected by Bank A's detection.
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank C     │ Tamil call, unrelated voice → registry: no match (no false alarm)
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Policy     │ Bank C tries to share a phone number → POLICY_REJECTED
+Policy     │ Regulator tries to read voice fingerprints → ACCESS_DENIED
+Audit      │ Someone edits Bank A's record to HUMAN → VerifyRecord: record differs from the notarised version
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Regulator  │ November: 1 notarised verdict(s) · by verdict {"SYNTHETIC":1} · by language {"hi":1} · by bank {"BankAMSP":1}
+
+Events emitted: VerdictNotarised, SignalPublished
+Real-voice fingerprints: same voice, different sentence = 57 bits apart; different voice = 130 bits (match threshold 80).
+

@@ -3,6 +3,9 @@
 A verifiable voice-deepfake evidence and fraud-signal registry for Indian banking.
 Team KAVACH · Citi × NPCI DRUNIX Hackathon · CHL-7007 (Blockchain)
 
+> ▶ **Demo:** [46-second video](demo/voxshield-drunix-demo.mp4) · [interactive replay](https://dg10911.github.io/voxshield-drunix/demo/) · [how to run it](demo/README.md)
+
+
 VoxShield runs **on-premises at each bank** and judges whether a caller's voice is synthetic. DRUNIX is the **trust and sharing layer**, not the detector:
 
 1. **Notarise.** Each bank submits a *signed* evidence record. The record holds the audio's SHA-256 (never the audio), the verdict, scores, reason codes and the model version. The chaincode verifies the bank's Ed25519 signature and writes an immutable, regulator-visible record.

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxShield on DRUNIX — consortium demo · Team KAVACH</title>
+<meta name="description" content="Replay of the real VoxShield-on-DRUNIX consortium run: a cloned voice caught at Bank A protects Bank B without sharing audio.">
+<style>
+:root{--bg:#04070d;--card:#0b1220;--card2:#0f1a2c;--line:#1d2a42;--txt:#eef3fb;--sub:#94a5bd;--mute:#5f6f88;--cyan:#22d3ee;--teal:#0fa3b1;--violet:#8b5cff;--green:#2ee59d;--red:#ff4d6a;--amber:#f6b445;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(900px 600px at 85% -10%,#8b5cff22,transparent 60%),radial-gradient(800px 600px at 0% 30%,#22d3ee18,transparent 60%),var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow:hidden}
+header{height:64px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:1px solid var(--line);background:#04070dcc;backdrop-filter:blur(12px)}
+.brand{font-weight:800;letter-spacing:.14em;font-size:14px}.brand b{color:var(--cyan)}
+.tag{padding:4px 10px;border:1px solid var(--line);border-radius:99px;font:600 11px var(--mono);color:var(--sub)}
+.ctrl{margin-left:auto;display:flex;gap:8px;align-items:center}
+button{font:600 13px inherit;font-family:inherit;color:var(--txt);background:#ffffff0a;border:1px solid #2a3a58;border-radius:99px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--cyan)}button.primary{background:linear-gradient(135deg,#9ff6ff,var(--cyan));color:#021014;border:0}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding:18px 26px;height:calc(100% - 64px - 44px)}
+.panel{background:linear-gradient(180deg,#0f1729cc,#080d18cc);border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.ptitle{position:absolute;top:14px;left:18px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);z-index:2}
+#stage{width:100%;height:100%}
+.edge{stroke:#2a3a58;stroke-width:2;fill:none;stroke-dasharray:5 7}
+.edge.on{stroke:var(--cyan);stroke-dasharray:none;stroke-width:2.5;filter:drop-shadow(0 0 6px #22d3ee88)}
+.node rect{fill:#0d1626;stroke:#2c3a55;stroke-width:1.5;transition:all .35s}
+.node text{fill:var(--txt);font-weight:700;font-size:15px}.node .s{fill:var(--sub);font-weight:500;font-size:11.5px}
+.node.on rect{stroke:var(--cyan);fill:#0f2236}
+.node.red rect{stroke:var(--red);fill:#2a0f18}.node.green rect{stroke:var(--green);fill:#0b2a1f}.node.amber rect{stroke:var(--amber);fill:#2a1e08}
+.ledger rect.core{fill:url(#lg);stroke:var(--cyan);stroke-width:1.5}
+.ledger text{fill:#fff;font-weight:800;font-size:18px;letter-spacing:.08em}.ledger .s{fill:#bfe9f2;font-weight:600;font-size:11px;letter-spacing:.04em}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:2;opacity:0}
+.badge{opacity:0;transition:opacity .3s}.badge.on{opacity:1}
+.badge rect{rx:8}.badge text{font:800 12px var(--mono);fill:#fff}
+.packet{r:7}
+#right{display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:0}
+#caption{padding:18px 20px;min-height:118px}
+#caption .k{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+#caption h2{margin:6px 0 4px;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+#caption p{margin:0;color:var(--sub);font-size:14px}
+#term{position:absolute;top:38px;left:0;right:0;bottom:0;padding:6px 16px 12px;font:12.5px/1.65 var(--mono);color:#cfe3f5;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}#term::-webkit-scrollbar{display:none}
+#term .l{white-space:pre-wrap;word-break:break-word;animation:in .3s ease}
+#term .w{color:var(--cyan)}#term .ok{color:var(--green)}#term .bad{color:var(--red)}#term .dim{color:var(--mute)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+#blocks{display:flex;gap:10px;padding:44px 16px 14px;overflow:hidden;min-height:122px}
+.blk{flex:none;width:150px;padding:10px 12px;border-radius:12px;border:1px solid #2c3a55;background:#0d1626;font:11px/1.45 var(--mono);color:var(--sub);animation:in .35s ease}
+.blk b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px;font-family:-apple-system,Segoe UI,sans-serif}
+.blk.pv{border-color:#8b5cff88;background:#150f2a}.blk.bad{border-color:var(--red);background:#2a0f18}
+footer{height:44px;display:flex;align-items:center;gap:14px;padding:0 26px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+footer code{color:var(--sub);font-family:var(--mono)}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .4s}
+@media (max-width:1000px){body{overflow:auto}main{grid-template-columns:1fr;height:auto}.panel{min-height:420px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VOX<b>SHIELD</b> on DRUNIX</div>
+  <span class="tag">Team KAVACH · STU0559</span>
+  <span class="tag">Citi × NPCI DRUNIX Hackathon 2026</span>
+  <div class="ctrl">
+    <span id="stepn" class="tag">step 0 / 0</span>
+    <button id="prev">◀</button><button id="play" class="primary">Pause</button><button id="next">▶</button><button id="restart">Restart</button>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div class="ptitle">Consortium network · 3 banks + NPCI + regulator</div>
+    <svg id="stage" viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b6f80"/><stop offset="1" stop-color="#3b2a8f"/></linearGradient>
+      </defs>
+      <g id="edges"></g>
+      <g id="nodes"></g>
+      <g id="fx"></g>
+    </svg>
+    <div id="bar"></div>
+  </section>
+  <section id="right">
+    <div class="panel" id="caption"><div class="k" id="ck">Ready</div><h2 id="ch">A clone caught at one bank protects every bank.</h2><p id="cp">Replay of the real run of <code>node drunix/sim/demo.js</code> — the actual chaincode on an in-memory ledger that enforces private-collection access like a peer.</p></div>
+    <div class="panel"><div class="ptitle">Terminal · real output</div><div id="term"></div></div>
+    <div class="panel"><div class="ptitle">Ledger · committed records</div><div id="blocks"></div></div>
+  </section>
+</main>
+<footer>
+  <span>Replay of output captured 3 Dec 2026 (<code>demo/demo_output.txt</code>). Run it yourself: <code>cd drunix/chaincode/voxshield-registry &amp;&amp; npm install &amp;&amp; npm test &amp;&amp; cd ../../.. &amp;&amp; node drunix/sim/demo.js</code></span>
+  <span style="margin-left:auto">No audio and no phone numbers ever reach the ledger.</span>
+</footer>
+<script>
+const N = {
+  npci:{x:380,y:70,t:"NPCI",s:"consortium admin"},
+  a:{x:110,y:250,t:"Bank A",s:"on-prem VoxShield"},
+  b:{x:650,y:250,t:"Bank B",s:"on-prem VoxShield"},
+  c:{x:560,y:470,t:"Bank C",s:"on-prem VoxShield"},
+  reg:{x:200,y:470,t:"Regulator",s:"CERT-In observer"},
+};
+const L = {x:380,y:280};
+const svg = id => document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+for(const k in N){const n=N[k];el("path",{id:"e-"+k,class:"edge",d:`M${n.x} ${n.y} L${L.x} ${L.y}`},svg("edges"))}
+// ledger
+const lg=el("g",{class:"ledger"},svg("nodes"));
+el("rect",{class:"core",x:L.x-95,y:L.y-62,width:190,height:124,rx:22},lg);
+for(let i=0;i<3;i++)el("rect",{x:L.x-70+i*48,y:L.y+14,width:40,height:26,rx:6,fill:"#ffffff22",stroke:"#ffffff44"},lg);
+el("text",{x:L.x,y:L.y-22,"text-anchor":"middle"},lg).textContent="DRUNIX";
+el("text",{x:L.x,y:L.y-3,"text-anchor":"middle",class:"s"},lg).textContent="voxshield chaincode";
+const pulse=el("circle",{class:"pulse",cx:L.x,cy:L.y,r:70},svg("fx"));
+for(const k in N){const n=N[k];const g=el("g",{class:"node",id:"n-"+k},svg("nodes"));
+  el("rect",{x:n.x-80,y:n.y-32,width:160,height:64,rx:14},g);
+  el("text",{x:n.x,y:n.y-4,"text-anchor":"middle"},g).textContent=n.t;
+  el("text",{x:n.x,y:n.y+15,"text-anchor":"middle",class:"s"},g).textContent=n.s;
+  const b=el("g",{class:"badge",id:"b-"+k},svg("fx"));el("rect",{x:n.x-75,y:n.y+38,width:150,height:26,fill:"#000"},b);el("text",{x:n.x,y:n.y+56,"text-anchor":"middle"},b);
+}
+const OUT = `VoxShield on DRUNIX · consortium simulation (synthetic scenario, real chaincode)
+
+NPCI       │ Consortium policy v1: members BankAMSP, BankBMSP, BankCMSP; regulator RegulatorMSP; only SYNTHETIC ≥ 0.7 is shared
+Banks A-C  │ Each registers its on-prem VoxShield engine: signing key + model hash + calibration version
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank A     │ Call in Hindi, "son needs money urgently". VoxShield on-prem verdict: SYNTHETIC (0.91)
+DRUNIX     │ Verdict notarised · record 4c16f2814dd36d59 · tx 96116d9f7ea5f80a · hash d6f1050a2ff40d0f… (no audio, no phone number)
+DRUNIX     │ Attack signal 3e66310886b1026eeb0f798e shared with member banks (voice fingerprint in a private collection)
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank B     │ New call, different words, same cloned voice. Bank B asks the registry before acting…
+DRUNIX     │ MATCH · similarity 0.777 · first seen 2026-11-20T10:06:00.000Z by another member bank · campaign "fake-relative-urgent-money"
+Bank B     │ → step-up verification + agent alert before any UPI transfer. Protected by Bank A's detection.
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Bank C     │ Tamil call, unrelated voice → registry: no match (no false alarm)
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Policy     │ Bank C tries to share a phone number → POLICY_REJECTED
+Policy     │ Regulator tries to read voice fingerprints → ACCESS_DENIED
+Audit      │ Someone edits Bank A's record to HUMAN → VerifyRecord: record differs from the notarised version
+───────────┼──────────────────────────────────────────────────────────────────────────────
+Regulator  │ November: 1 notarised verdict(s) · by verdict {"SYNTHETIC":1} · by language {"hi":1} · by bank {"BankAMSP":1}
+
+Events emitted: VerdictNotarised, SignalPublished
+Real-voice fingerprints: same voice, different sentence = 57 bits apart; different voice = 130 bits (match threshold 80).`.split("\n");
+const line = re => OUT.find(l=>re.test(l))||"";
+const STEPS = [
+ {k:"Setup",h:"NPCI creates the consortium",p:"Members, regulator and the sharing rule (only SYNTHETIC ≥ 0.7 is shared) are written to the ledger by chaincode.",fx:[["npci","to"]],on:["npci"],log:[/^NPCI/],blk:["Policy v1","members A–C · regulator"]},
+ {k:"Setup",h:"Each bank registers its detector",p:"Signing key, model hash and calibration version — every verdict is traceable to the engine that produced it.",fx:[["a","to"],["b","to"],["c","to"]],on:["a","b","c"],log:[/^Banks A-C/],blk:["Detectors ×3","keys + model hashes"]},
+ {k:"Bank A · detect",h:"A cloned ‘son’ calls a Bank A customer",p:"VoxShield runs on-prem at Bank A. The audio never leaves the bank.",on:["a"],cls:{a:"red"},badge:{a:["SYNTHETIC 0.91","#d93a55"]},log:[/^Bank A/]},
+ {k:"Bank A · notarise",h:"Signed evidence is notarised on DRUNIX",p:"Only the audio hash, verdict, scores and model version — Ed25519-signed by the bank and verified by chaincode.",fx:[["a","to"]],on:["a"],log:[/Verdict notarised/],blk:["Record","SYNTHETIC · hi · signed"]},
+ {k:"Bank A · share",h:"The voice fingerprint becomes an attack signal",p:"A 256-bit fingerprint goes into a private data collection that only member banks can read.",fx:[["a","to"]],on:["a"],log:[/Attack signal/],blk:["Signal 🔒","private collection",true]},
+ {k:"Bank B · query",h:"Same cloned voice, different words, at Bank B",p:"Before acting on the call, Bank B asks the registry: have we seen this voice before?",fx:[["b","to"]],on:["b"],cls:{b:"amber"},log:[/^Bank B .*New call/]},
+ {k:"Bank B · protected",h:"MATCH — Bank B is protected by Bank A’s detection",p:"Similarity 0.777, campaign ‘fake-relative-urgent-money’ → step-up verification and agent alert before any UPI transfer.",fx:[["b","from"]],on:["b"],cls:{b:"green"},badge:{b:["MATCH 0.777","#119e6a"]},log:[/MATCH/,/step-up/]},
+ {k:"Bank C · no false alarm",h:"An unrelated Tamil voice → no match",p:"Different voices sit ~130 bits apart (threshold 80), so honest callers aren’t flagged by someone else’s signal.",fx:[["c","to"],["c","from"]],on:["c"],cls:{c:"green"},badge:{c:["NO MATCH","#2b4a6b"]},log:[/^Bank C/]},
+ {k:"Policy · minimise",h:"Over-sharing is rejected by chaincode",p:"Bank C tries to attach a phone number → POLICY_REJECTED. Data minimisation (DPDP) is enforced in code, for every member.",fx:[["c","to"]],on:["c"],cls:{c:"red"},badge:{c:["POLICY_REJECTED","#d93a55"]},log:[/tries to share a phone number/]},
+ {k:"Policy · least privilege",h:"The regulator can’t read fingerprints",p:"Private collection access is enforced like a real peer → ACCESS_DENIED.",fx:[["reg","to"]],on:["reg"],cls:{reg:"red"},badge:{reg:["ACCESS_DENIED","#d93a55"]},log:[/ACCESS_DENIED/]},
+ {k:"Audit",h:"Tampering is detected",p:"Someone edits Bank A’s record to HUMAN → VerifyRecord shows it differs from the notarised version.",on:["a"],cls:{a:"amber"},badge:{a:["TAMPER DETECTED","#c47d12"]},log:[/^Audit/],tamper:true},
+ {k:"Supervise",h:"The regulator sees aggregates only",p:"Counts by verdict, language and bank — no records, no fingerprints.",fx:[["reg","from"]],on:["reg"],cls:{reg:"green"},badge:{reg:["SUMMARY","#119e6a"]},log:[/^Regulator/,/Events emitted/,/Real-voice fingerprints/]},
+];
+let i=-1, playing=true, timer=null, blocks=[];
+function packet(k,dir){const n=N[k];const p=el("circle",{class:"packet",r:7,fill:dir==="to"?"#22d3ee":"#2ee59d"},svg("fx"));
+  const [x1,y1,x2,y2]=dir==="to"?[n.x,n.y,L.x,L.y]:[L.x,L.y,n.x,n.y];let t0=performance.now();
+  (function f(now){const q=Math.min(1,(now-t0)/900);const e=1-Math.pow(1-q,3);p.setAttribute("cx",x1+(x2-x1)*e);p.setAttribute("cy",y1+(y2-y1)*e);
+   if(q<1)requestAnimationFrame(f);else{p.remove();if(dir==="to"){pulse.style.transition="none";pulse.style.opacity=.9;pulse.setAttribute("r",64);requestAnimationFrame(()=>{pulse.style.transition="all .7s";pulse.style.opacity=0;pulse.setAttribute("r",110)})}}})(t0)}
+function cls(l){return /MATCH|no match|Protected/.test(l)?"ok":/REJECTED|DENIED|differs/.test(l)?"bad":/^─/.test(l)?"dim":""}
+function render(){
+  const s=STEPS[i];document.getElementById("stepn").textContent=`step ${i+1} / ${STEPS.length}`;document.getElementById("bar").style.width=((i+1)/STEPS.length*100)+"%";
+  document.getElementById("ck").textContent=s.k;document.getElementById("ch").textContent=s.h;document.getElementById("cp").textContent=s.p;
+  for(const k in N){const g=document.getElementById("n-"+k);g.setAttribute("class","node"+((s.on||[]).includes(k)?" on":"")+((s.cls&&s.cls[k])?" "+s.cls[k]:""));
+    const b=document.getElementById("b-"+k);if(s.badge&&s.badge[k]){b.classList.add("on");b.querySelector("rect").setAttribute("fill",s.badge[k][1]);b.querySelector("text").textContent=s.badge[k][0]}else b.classList.remove("on");
+    document.getElementById("e-"+k).setAttribute("class","edge"+((s.fx||[]).some(f=>f[0]===k)?" on":""));}
+  (s.fx||[]).forEach(([k,d],j)=>setTimeout(()=>packet(k,d),j*180));
+  const term=document.getElementById("term");(s.log||[]).forEach(re=>{const l=line(re);if(!l)return;const d=document.createElement("div");d.className="l "+cls(l);d.textContent=l;term.appendChild(d)});
+  term.scrollTop=term.scrollHeight;
+  if(s.blk){const b=document.createElement("div");b.className="blk"+(s.blk[2]?" pv":"");b.innerHTML=`<b>${s.blk[0]}</b>${s.blk[1]}<br>#${(blocks.length+1).toString().padStart(3,"0")}`;document.getElementById("blocks").appendChild(b);blocks.push(b)}
+  if(s.tamper){const r=blocks.find(b=>b.textContent.startsWith("Record"));if(r){r.classList.add("bad");r.innerHTML=r.innerHTML.replace("SYNTHETIC","<s>SYNTHETIC</s> HUMAN?")}}
+}
+function reset(){i=-1;blocks=[];document.getElementById("term").innerHTML="";document.getElementById("blocks").innerHTML="";
+  const t=document.getElementById("term");[/^VoxShield on DRUNIX/].forEach(re=>{const d=document.createElement("div");d.className="l w";d.textContent=line(re);t.appendChild(d)})}
+function next(){if(i<STEPS.length-1){i++;render()}else if(playing){setTimeout(()=>{reset();next()},2500)}}
+function prev(){if(i<=0)return;const target=i-1;reset();while(i<target){i++;render()}}
+function loop(){clearInterval(timer);if(playing)timer=setInterval(next,3600)}
+document.getElementById("next").onclick=()=>{next()};document.getElementById("prev").onclick=prev;
+document.getElementById("restart").onclick=()=>{reset();next();loop()};
+document.getElementById("play").onclick=e=>{playing=!playing;e.target.textContent=playing?"Pause":"Play";loop()};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();if(e.key===" "){e.preventDefault();document.getElementById("play").click()}});
+reset();setTimeout(()=>{next();loop()},700);
+</script>
+</body>
+</html>

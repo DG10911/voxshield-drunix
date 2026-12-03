@@ -1,0 +1,10 @@
+ok 1 - setup: policy and detectors
+ok 2 - Bank A notarises a signed SYNTHETIC verdict; anyone can verify it untampered
+ok 3 - forged or mismatched evidence is rejected
+ok 4 - consent policy blocks over-sharing (DPDP data minimisation)
+ok 5 - a clone caught at Bank A protects Bank B (same voice, different call)
+ok 6 - only confident SYNTHETIC verdicts become shared signals
+ok 7 - regulator sees aggregates only, never fingerprints
+# tests 7
+# pass 7
+# fail 0
