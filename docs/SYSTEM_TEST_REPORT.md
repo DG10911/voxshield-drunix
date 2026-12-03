@@ -17,6 +17,7 @@ subtitle: "Team KAVACH (STU0559) · Citi × NPCI DRUNIX Hackathon 2026 · CHL-70
 | Streaming | Live WebSocket over G.711 works; AI clip flagged in the first 3-second window |
 | Language ID | Whisper-small **69% top-1, 84% top-3** on 160 labelled clips, 11 languages |
 | Speech recognition | **Bhashini CER 4.7%** over 10 languages (Whisper-small 92%, usable only for en/hi) |
+| **Bhashini services** | **12 / 14 working live**; VoxShield catches Bhashini TTS and IndicF5 clones |
 | Speaker verification | XLS-R embedding EER **14.1%** on unseen speakers (placeholder 20.1%); the clone check rejects clones that voiceprints accept |
 | Other suites | Console 22 / 22 · SaaS API 8 / 8 |
 | UMI sandbox | DvP flow and RTSP bank APIs tested, 3 findings reported |
@@ -94,6 +95,34 @@ All five AI voices were caught (0.75–0.99), including a Gnani clip **held out 
 1. `~/.config/voxshield.env` pins an **old detector list** (Deepfake-V2 + DistilHuBERT, no XLS-R), which silently disabled the new head. `backend/run_api.sh` now ignores it unless `VOXSHIELD_KEEP_MODELS=1`.
 2. After the Mac restarted, the shell no longer loaded the Bhashini keys, so Bhashini silently ran in **mock mode**. `run_api.sh` now loads `~/.config/bhashini.env`.
 3. Detectors are now loaded one at a time before the parallel pass, as hardening against import-lock deadlocks.
+
+
+# 1c. Bhashini, every integrated service tested live (4 Dec 2026)
+
+| Service | Live result |
+|---|---|
+| Speech-to-text (batch) | hi / ta / en near word-perfect; **mean CER 4.7% over 10 languages** (§1b) |
+| Speech-to-text (streaming, WebSocket) | Word-perfect Hindi, 11 s for a 9 s clip |
+| Translation (hi→en, en→hi, ta→en) | Accurate, about 0.8 s |
+| Transliteration (en↔hi) | Correct |
+| Text-to-speech, hi / ta / en | Works. **VoxShield flags all three as AI (HIGH)** |
+| **IndicF5 voice cloning** | Works. **VoxShield flags the clone as AI (HIGH)**, a red-team pass against an Indian generator never used in training |
+| Audio language detection | **11 / 12** (Punjabi heard as Hindi); labels Indian-accented English as Malayalam, so Whisper's language is used instead |
+| Text language detection | 5 / 6 (Hindi labelled Maithili, a close language) |
+| Named-entity recognition | Person, place and organisation all tagged correctly |
+| Speaker diarization | IISc service down on Bhashini's side (DHRUVA-101). The **OSS service works** and split two voices correctly; the code now falls back automatically |
+| Language diarization (NITK) | HTTP 500 from Bhashini (their side) |
+| Speaker enrolment + verification (IIT Dharwad) | Enrolled; same voice, new sentence **verified (0.86)**; different voice and IndicF5 clone **not matched** ("Speaker not found", now handled as a no-match) |
+| Denoiser | SNR **7 → 17 dB** on noisy real speech |
+| OCR (printed) | Mostly right ("KYC" → "nYo") |
+| Keyword spotting, lip-sync | Catalogued, not integrated |
+
+**Fixed while testing:**
+
+1. Campus DNS (`172.18.176.112`) could not resolve `dhruva-api.bhashini.gov.in`, so every inference call failed. The client now falls back to DNS-over-HTTPS (Google, then Cloudflare) and pins the IP for Bhashini hosts only. TLS still verifies the real certificate.
+2. The local quota counter charged calls that never reached Bhashini. It now charges only when the server answers.
+3. The verification "no-match" (HTTP 400) no longer crashes the call.
+4. Speaker diarization falls back automatically to the service that works.
 
 # 2. DRUNIX layer
 
