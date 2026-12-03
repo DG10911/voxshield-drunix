@@ -1,0 +1,40 @@
+{
+ "calls": [
+  {
+   "bank": "BankAMSP",
+   "file": "data/voicenotes/hi_family.wav",
+   "campaign": "fake-relative-urgent-money",
+   "label": "AI voice note, Hindi 'family emergency' script"
+  },
+  {
+   "bank": "BankBMSP",
+   "file": "data/voicenotes/hi_digital_arrest.wav",
+   "campaign": "digital-arrest",
+   "label": "same AI voice, different script: 'digital arrest'"
+  },
+  {
+   "bank": "BankCMSP",
+   "file": "data/voicenotes/ta_bank.wav",
+   "campaign": "fake-bank-officer",
+   "label": "same AI voice engine, Tamil 'bank officer' script"
+  },
+  {
+   "bank": "BankCMSP",
+   "file": "data/voicenotes/en_kyc.wav",
+   "campaign": "fake-kyc",
+   "label": "different AI voice, English KYC/OTP scam"
+  },
+  {
+   "bank": "BankBMSP",
+   "file": "data/indicvoices/hindi_34.wav",
+   "campaign": "none",
+   "label": "real human customer, Hindi (IndicVoices)"
+  },
+  {
+   "bank": "BankAMSP",
+   "file": "data/gnani/hi_t00_v3_shivani.wav",
+   "campaign": "unknown",
+   "label": "Gnani AI voice \u2014 a generator the live detector misses"
+  }
+ ]
+}

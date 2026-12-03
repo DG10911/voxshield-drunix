@@ -26,8 +26,29 @@ FP_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "artifacts"
 _PROJ: Dict[tuple, np.ndarray] = {}
 
 
+def _js_number(f: float) -> str:
+    """Format a float exactly like JavaScript's JSON.stringify (1.0 -> "1", 5e-05 -> "0.00005"), so a
+    signature made here verifies in the chaincode. Found live: a detector score of exactly 1.0 broke it."""
+    if f != f or f in (float("inf"), float("-inf")):
+        return "null"
+    if f.is_integer() and abs(f) < 1e21:
+        return str(int(f))
+    r = repr(f)
+    if 1e-6 <= abs(f) < 1e21:                       # JS: plain decimal in this range
+        return np.format_float_positional(f, trim="-") if "e" in r else r
+    m, _, e = r.partition("e")                       # JS: exponent like 1e-7 / 1e+21
+    if not e:
+        m, e = np.format_float_scientific(f, trim="-").split("e")
+    m = m.rstrip("0").rstrip(".") if "." in m else m
+    return f"{m}e{'+' if int(e) > 0 else '-'}{abs(int(e))}"
+
+
 def canonical(v) -> str:
     """Sorted-key JSON, byte-identical to canonical() in the chaincode."""
+    if isinstance(v, bool) or v is None:
+        return json.dumps(v)
+    if isinstance(v, float):
+        return _js_number(v)
     if isinstance(v, list):
         return "[" + ",".join(canonical(x) for x in v) + "]"
     if isinstance(v, dict):

@@ -1,0 +1,62 @@
+[
+ {
+  "file": "hi_family.wav",
+  "bank": "BankAMSP",
+  "label": "AI voice note, Hindi 'family emergency' script",
+  "verdict": "SYNTHETIC",
+  "score": 0.75,
+  "matched": false,
+  "similarity": null,
+  "shared": true
+ },
+ {
+  "file": "hi_digital_arrest.wav",
+  "bank": "BankBMSP",
+  "label": "same AI voice, different script: 'digital arrest'",
+  "verdict": "SYNTHETIC",
+  "score": 0.75,
+  "matched": true,
+  "similarity": 0.914,
+  "shared": true
+ },
+ {
+  "file": "ta_bank.wav",
+  "bank": "BankCMSP",
+  "label": "same AI voice engine, Tamil 'bank officer' script",
+  "verdict": "SYNTHETIC",
+  "score": 0.75,
+  "matched": true,
+  "similarity": 0.797,
+  "shared": true
+ },
+ {
+  "file": "en_kyc.wav",
+  "bank": "BankCMSP",
+  "label": "different AI voice, English KYC/OTP scam",
+  "verdict": "SYNTHETIC",
+  "score": 0.9709,
+  "matched": false,
+  "similarity": null,
+  "shared": true
+ },
+ {
+  "file": "hindi_34.wav",
+  "bank": "BankBMSP",
+  "label": "real human customer, Hindi (IndicVoices)",
+  "verdict": "HUMAN",
+  "score": 0.3852,
+  "matched": false,
+  "similarity": null,
+  "shared": false
+ },
+ {
+  "file": "hi_t00_v3_shivani.wav",
+  "bank": "BankAMSP",
+  "label": "Gnani AI voice — a generator the live detector misses",
+  "verdict": "HUMAN",
+  "score": 0.3607,
+  "matched": false,
+  "similarity": null,
+  "shared": false
+ }
+]

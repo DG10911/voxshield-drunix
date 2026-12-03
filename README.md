@@ -4,6 +4,8 @@ A verifiable voice-deepfake evidence and fraud-signal registry for Indian bankin
 Team KAVACH · Citi × NPCI DRUNIX Hackathon · CHL-7007 (Blockchain)
 
 > ▶ **Demo:** [46-second video](demo/voxshield-drunix-demo.mp4) · [interactive replay](https://dg10911.github.io/voxshield-drunix/demo/) · [how to run it](demo/README.md)
+>
+> 🔗 **Live bridge (real audio → VoxShield verdict → signed record → chaincode):** a cloned voice caught at Bank A is matched at Bank B (**0.914**) and in Tamil at Bank C (**0.797**). See [`drunix/bridge/`](drunix/bridge/README.md).
 
 
 VoxShield runs **on-premises at each bank** and judges whether a caller's voice is synthetic. DRUNIX is the **trust and sharing layer**, not the detector:
@@ -38,6 +40,8 @@ The tests and demo run the **real chaincode** against an in-memory ledger (`test
 
 ## Measured, not claimed
 
+**Live fingerprint (the model VoxShield serves, `fingerprint_config_live.json`):** same AI voice on a different sentence re-identified **67%** at **1.3%** false matches on voices never seen during calibration (58% / 0.3% on the calibration voices). Details: [`drunix/bridge/README.md`](drunix/bridge/README.md). The table below is the earlier research fingerprint.
+
 **Voice fingerprint.** A SimHash of XLS-R (wav2vec2-xls-r-300m) layers 3–6, tested on phone-channel audio. It was measured on 540 Gnani Timbre AI clips: 10 languages, 55 voices.
 
 | | Result |
@@ -62,7 +66,8 @@ The last row behaves more like "same scam script" detection than voice matching,
 | Multi-org network (3 banks + NPCI + regulator) | Modelled in tests; real network needs DRUNIX sandbox access |
 | KeyDB transient store, Lite Peer / Committing Peer split, stateless Validation Service | **Provided by the DRUNIX platform.** Our fingerprints are private data, so on DRUNIX they flow through the KeyDB transient store; endorsement runs on Lite Peers and validation on the VS. No chaincode changes are needed. |
 | Deployment on a real DRUNIX network | **Script ready** (`deploy/drunix_testnet.sh`). Not yet run here: it needs Linux, Docker and Go (use GitHub Codespaces). |
-| Bank gateway integration (call-time query before UPI step-up) | **Design**. The demo shows the flow. |
+| VoxShield → DRUNIX live bridge (real audio → verdict → signed record → QueryThreat/Notarise/Publish) | **Built + tested** (`drunix/bridge/`, recorded live run) |
+| Bank gateway integration (call-time query before UPI step-up, in a bank's call flow) | **Design**. The bridge shows the exact calls. |
 
 ## Deploy on NPCI's DRUNIX test network (one command)
 
@@ -88,4 +93,5 @@ Set the organisation MSP IDs in `DEFAULT_POLICY` (`lib/registry.js`) and `collec
 ## Submission
 
 - Final deck: [`docs/KAVACH_VoxShield_DRUNIX_Final.pdf`](docs/KAVACH_VoxShield_DRUNIX_Final.pdf) (editable `.pptx` alongside)
+- System test report: [`docs/KAVACH_VoxShield_System_Test_Report.pdf`](docs/KAVACH_VoxShield_System_Test_Report.pdf) ([markdown](docs/SYSTEM_TEST_REPORT.md))
 - Team KAVACH · Registration ID STU0559 · SRM Institute of Science and Technology, Kattankulathur
