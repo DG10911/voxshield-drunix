@@ -4,7 +4,7 @@
   "bank": "BankAMSP",
   "label": "AI voice note, Hindi 'family emergency' script",
   "verdict": "SYNTHETIC",
-  "score": 0.75,
+  "score": 0.8144,
   "matched": false,
   "similarity": null,
   "shared": true
@@ -14,7 +14,7 @@
   "bank": "BankBMSP",
   "label": "same AI voice, different script: 'digital arrest'",
   "verdict": "SYNTHETIC",
-  "score": 0.75,
+  "score": 0.8261,
   "matched": true,
   "similarity": 0.914,
   "shared": true
@@ -24,7 +24,7 @@
   "bank": "BankCMSP",
   "label": "same AI voice engine, Tamil 'bank officer' script",
   "verdict": "SYNTHETIC",
-  "score": 0.75,
+  "score": 0.8128,
   "matched": true,
   "similarity": 0.797,
   "shared": true
@@ -34,7 +34,7 @@
   "bank": "BankCMSP",
   "label": "different AI voice, English KYC/OTP scam",
   "verdict": "SYNTHETIC",
-  "score": 0.9709,
+  "score": 0.9854,
   "matched": false,
   "similarity": null,
   "shared": true
@@ -44,19 +44,19 @@
   "bank": "BankBMSP",
   "label": "real human customer, Hindi (IndicVoices)",
   "verdict": "HUMAN",
-  "score": 0.3852,
+  "score": 0.1987,
   "matched": false,
   "similarity": null,
   "shared": false
  },
  {
-  "file": "hi_t00_v3_shivani.wav",
+  "file": "hi_t02_v25_urmila.wav",
   "bank": "BankAMSP",
-  "label": "Gnani AI voice — a generator the live detector misses",
-  "verdict": "HUMAN",
-  "score": 0.3607,
+  "label": "Gnani AI voice (commercial Indian TTS), clip held out from detector training",
+  "verdict": "SYNTHETIC",
+  "score": 0.75,
   "matched": false,
   "similarity": null,
-  "shared": false
+  "shared": true
  }
 ]

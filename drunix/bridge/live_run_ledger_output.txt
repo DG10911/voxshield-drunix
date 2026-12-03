@@ -4,36 +4,36 @@ VoxShield → DRUNIX · LIVE bridge (real audio, real VoxShield verdicts, signed
 NPCI       │ Policy v2: share SYNTHETIC ≥ 0.7; match threshold 58/256 bits (calibrated on wav2vec2-large-xlsr-deepfake-audio-classification)
 Banks      │ BankAMSP, BankBMSP, BankCMSP register their on-prem engines (Ed25519 key + model hash sha256:e54c5037588d178a)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank A     │ hi_family.wav (AI voice note, Hindi 'family emergency' script) → VoxShield HIGH 0.75 · lang hi
+Bank A     │ hi_family.wav (AI voice note, Hindi 'family emergency' script) → VoxShield HIGH 0.8144 · lang hi
 DRUNIX     │ QueryThreat: no match in the consortium registry
-DRUNIX     │ Notarised SYNTHETIC · record 3eaea4aa980b401b · tx 0fcd79929f77 (signature verified, no audio, no number)
-DRUNIX     │ Signal 4792f93c0d428b2d shared with member banks (private collection)
+DRUNIX     │ Notarised SYNTHETIC · record 921b586894f3487c · tx ccc2ec73b061 (signature verified, no audio, no number)
+DRUNIX     │ Signal 146ec0a9fd126737 shared with member banks (private collection)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank B     │ hi_digital_arrest.wav (same AI voice, different script: 'digital arrest') → VoxShield HIGH 0.75 · lang hi
+Bank B     │ hi_digital_arrest.wav (same AI voice, different script: 'digital arrest') → VoxShield HIGH 0.8261 · lang hi
 DRUNIX     │ MATCH · similarity 0.914 · reported by another member bank · campaign "fake-relative-urgent-money" → step-up before any transfer
-DRUNIX     │ Notarised SYNTHETIC · record bdcfa091dd896bb4 · tx 266cfb8b9379 (signature verified, no audio, no number)
-DRUNIX     │ Signal 0a06d64113428499 shared with member banks (private collection)
+DRUNIX     │ Notarised SYNTHETIC · record 804da85363946b29 · tx dea117c93d0e (signature verified, no audio, no number)
+DRUNIX     │ Signal 0037f315448d2ae4 shared with member banks (private collection)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank C     │ ta_bank.wav (same AI voice engine, Tamil 'bank officer' script) → VoxShield HIGH 0.75 · lang ta
+Bank C     │ ta_bank.wav (same AI voice engine, Tamil 'bank officer' script) → VoxShield HIGH 0.8128 · lang ta
 DRUNIX     │ MATCH · similarity 0.797 · reported by another member bank · campaign "fake-relative-urgent-money" → step-up before any transfer
-DRUNIX     │ Notarised SYNTHETIC · record 591dd16f18fe23d0 · tx f82c7c4dd143 (signature verified, no audio, no number)
-DRUNIX     │ Signal e883722d6a9ed240 shared with member banks (private collection)
+DRUNIX     │ Notarised SYNTHETIC · record dc2c6f0fc7495599 · tx 3bac3060d53b (signature verified, no audio, no number)
+DRUNIX     │ Signal 4e62dbee0a14c2dc shared with member banks (private collection)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank C     │ en_kyc.wav (different AI voice, English KYC/OTP scam) → VoxShield HIGH 0.9709 · lang en
+Bank C     │ en_kyc.wav (different AI voice, English KYC/OTP scam) → VoxShield HIGH 0.9854 · lang en
 DRUNIX     │ QueryThreat: no match in the consortium registry
-DRUNIX     │ Notarised SYNTHETIC · record 9fa31aae5e1ff124 · tx 9ff9954b4488 (signature verified, no audio, no number)
-DRUNIX     │ Signal dc012d82c43b9811 shared with member banks (private collection)
+DRUNIX     │ Notarised SYNTHETIC · record 20f343333c805ae0 · tx c8b37269268f (signature verified, no audio, no number)
+DRUNIX     │ Signal c84767ab1b32e985 shared with member banks (private collection)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank B     │ hindi_34.wav (real human customer, Hindi (IndicVoices)) → VoxShield LOW 0.3852 · lang hi
+Bank B     │ hindi_34.wav (real human customer, Hindi (IndicVoices)) → VoxShield LOW 0.1987 · lang hi
 DRUNIX     │ QueryThreat: no match in the consortium registry
-DRUNIX     │ Notarised HUMAN · record b20e858c6565609d · tx 8156cfedafec (signature verified, no audio, no number)
+DRUNIX     │ Notarised HUMAN · record 2c8d12bfd3bf183a · tx 4664e2e7ad51 (signature verified, no audio, no number)
 DRUNIX     │ Not shared: POLICY_REJECTED (only confident SYNTHETIC verdicts become signals)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
-Bank A     │ hi_t00_v3_shivani.wav (Gnani AI voice — a generator the live detector misses) → VoxShield LOW 0.3607 · lang hi
+Bank A     │ hi_t02_v25_urmila.wav (Gnani AI voice (commercial Indian TTS), clip held out from detector training) → VoxShield HIGH 0.75 · lang hi
 DRUNIX     │ QueryThreat: no match in the consortium registry
-DRUNIX     │ Notarised HUMAN · record 284ae0ecaa0a0be2 · tx 4d98fdadc4d5 (signature verified, no audio, no number)
-DRUNIX     │ Not shared: POLICY_REJECTED (only confident SYNTHETIC verdicts become signals)
+DRUNIX     │ Notarised SYNTHETIC · record 46bf4ae8f0f3aaef · tx 89fb8f9324d2 (signature verified, no audio, no number)
+DRUNIX     │ Signal 1d6a703965629365 shared with member banks (private collection)
 ───────────┼────────────────────────────────────────────────────────────────────────────────────
 Audit      │ Original record: matches ledger · edited to HUMAN: record differs from the notarised version
 Policy     │ Regulator reads fingerprints → ACCESS_DENIED
-Regulator  │ {"month":"2026-11","total":6,"byVerdict":{"SYNTHETIC":4,"HUMAN":2},"byLanguage":{"hi":4,"ta":1,"en":1},"byChannel":{"narrowband":6},"byInstitution":{"BankAMSP":2,"BankBMSP":2,"BankCMSP":2}}
+Regulator  │ {"month":"2026-11","total":6,"byVerdict":{"SYNTHETIC":5,"HUMAN":1},"byLanguage":{"hi":4,"ta":1,"en":1},"byChannel":{"narrowband":5,"wideband":1},"byInstitution":{"BankAMSP":2,"BankBMSP":2,"BankCMSP":2}}

@@ -9,17 +9,91 @@ subtitle: "Team KAVACH (STU0559) · Citi × NPCI DRUNIX Hackathon 2026 · CHL-70
 |---|---|
 | DRUNIX chaincode | **7 / 7** consortium tests pass |
 | Python ↔ JavaScript signing parity | **Pass**, 17 edge-case numbers (new regression test) |
-| **Live bridge** (real audio → VoxShield → signed record → chaincode) | **6 / 6** records verified. Same AI voice matched across banks at **0.914** (different script) and **0.797** (Tamil) |
+| **Live bridge** (real audio → VoxShield → signed record → chaincode) | **6 / 6** records verified. Same AI voice matched across banks at **0.914** (different script) and **0.797** (Tamil); all 5 AI voices caught, real human kept private |
 | Live voice fingerprint | **67%** same-voice re-identification at **1.3%** false matches, on voices never seen in calibration |
-| Detection engine, 60 unseen labelled clips | AUC **0.75** (was 0.65); real voices wrongly flagged when decisive **1 / 27** (was 4 / 20) |
+| **Detection engine, final** (130 fresh clips) | AUC **0.98**; clones caught **53 / 55**; real voices wrongly flagged **3 / 75**; ElevenLabs **28 / 30** (was 0 / 20) |
+| Detection, 250-clip batch, 11 languages | AUC **0.63 → 0.97** after adding the XLS-R embedding head |
 | Input types | **16 / 16** files analysed correctly across 8 formats, including 8 kHz G.711 phone audio and browser-mic WebM |
 | Streaming | Live WebSocket over G.711 works; AI clip flagged in the first 3-second window |
-| Language ID | Whisper-small **65%** on 26 labelled clips (was 46%), English 6 / 6 |
-| Speech recognition (Bhashini) | Hindi ✔. English ✔ (was failing with HTTP 500) |
+| Language ID | Whisper-small **69% top-1, 84% top-3** on 160 labelled clips, 11 languages |
+| Speech recognition | **Bhashini CER 4.7%** over 10 languages (Whisper-small 92%, usable only for en/hi) |
+| Speaker verification | XLS-R embedding EER **14.1%** on unseen speakers (placeholder 20.1%); the clone check rejects clones that voiceprints accept |
 | Other suites | Console 22 / 22 · SaaS API 8 / 8 |
 | UMI sandbox | DvP flow and RTSP bank APIs tested, 3 findings reported |
 
 *Environment: MacBook (8 GB RAM, Apple MPS), VoxShield API on localhost, Bhashini live keys, chaincode on the in-memory ledger that enforces private-collection access like a peer.*
+
+
+# 1b. Rigorous re-test of the final system (3 Dec, evening)
+
+The 60-clip checks were too small, so the system was re-tested on a **250-clip batch** spanning 11 languages and 6 sources, using clips never used before. The final rule was then confirmed on **130 further fresh clips**.
+
+## Detection: what the batch exposed, and the fix
+
+| Source (250-clip batch) | Before: caught / real flagged | After the XLS-R embedding head |
+|---|---|---|
+| ElevenLabs clones (20) | **0 caught** | all 20 escalated (review band) |
+| Gnani Indian TTS clones (80) | 7 caught | 80 escalated, 24 HIGH |
+| In-the-Wild fakes (20) | 19 | 19 |
+| Real Indian speech, IndicVoices (80) | **12 wrongly HIGH (15%)** | **4 (5%)** |
+| Other real voices (40) | 0 | 0 |
+| **Combined AUC** | **0.63** | **0.97** |
+
+**The fix:** a logistic head on hidden layers 6–9 of the XLS-R model already loaded on the GPU. It was trained on 2,170 clips disjoint from every test set (Gnani, ElevenLabs, In-the-Wild, GaryStafford, IndicVoices, LJSpeech).
+
+**Generalisation, leave-one-source-out** (the source is never seen in training):
+
+| Held-out source | AUC | EER |
+|---|---|---|
+| Gnani | 0.99 | 3.3% |
+| ElevenLabs | 0.99 | 3.8% |
+| GaryStafford | 0.99 | 3.4% |
+| In-the-Wild | 0.82 | 29% |
+
+The final score is half the head and half the earlier 3-detector mean. When the head is at least 0.90 confident, the call escalates to HIGH. That escalation rule was chosen on the batch, so it was **confirmed on 130 fresh clips** before adoption:
+
+| Fresh confirmation set (130) | Result |
+|---|---|
+| ElevenLabs clones | **28 / 30 HIGH** |
+| GaryStafford and In-the-Wild fakes | 25 / 25 HIGH |
+| Real voices: In-the-Wild, GaryStafford, LJSpeech | 35 / 35 passed |
+| Real Indian speech | 37 / 40 passed (3 wrongly HIGH) |
+| **AUC** | **0.984** |
+
+Speed: XLS-R now runs on the Apple GPU (identical scores to the CPU path, 2.3× faster). Median **2.5 s per call**, p90 3.5 s.
+
+## Language ID, 160 clips with known language
+
+Top-1 **69%**, top-3 **84%**. Strong: Tamil 15/16, Malayalam 15/16, Telugu 14/16, Kannada 13/16, Hindi 13/16, English 8/8. Weak: Assamese 0/8 (4/8 in top-3) and Punjabi 4/16 (13/16 in top-3).
+
+## Speech-to-text, character error rate against the known source text
+
+| | hi | en | ta | te | pa | mr | gu | ml | bn | kn | **mean** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Bhashini** | 2% | 0% | 1% | 2% | 2% | 3% | 5% | 5% | 9% | 18% | **4.7%** |
+| Whisper-small | 12% | 0% | 30% | wrong script | wrong script | 28% | wrong script | fails | fails | wrong script | 92% |
+
+Bhashini is the speech-to-text engine. Whisper is an optional English/Hindi fallback only.
+
+## Speaker enrolment and verification (In-the-Wild, unseen speaker group)
+
+| Embedding | EER | False accept / false reject at the tuned threshold | AI clone of the person accepted |
+|---|---|---|---|
+| Previous placeholder | 20.1% | — | 16.7% |
+| WavLM-SV | 16.6% | 20.6% / 14.1% | 73.1% |
+| **XLS-R layers 3–6 (deployed)** | **14.1%** | 29.2% / 5.1% | 25.0% |
+
+`/api/speaker/verify` returns **REJECT_SPOOF** for a clone that matches the voiceprint. In the API test, the Obama and Sanders clones scored 0.95 and 0.99 on the clone check and were rejected. Speaker verification alone is weak on this noisy celebrity data, and a 1-clip enrolment can reject genuine users. **Use 2 or more enrolment clips**; a production model needs DGX training on Indian phone audio.
+
+## Live bridge re-run on the final detector
+
+All five AI voices were caught (0.75–0.99), including a Gnani clip **held out from training**. The same voice was matched across banks (0.914 and 0.797). The real human was HUMAN (0.20) and not shared. The regulator saw SYNTHETIC 5 · HUMAN 1.
+
+## Operational fixes found by this testing
+
+1. `~/.config/voxshield.env` pins an **old detector list** (Deepfake-V2 + DistilHuBERT, no XLS-R), which silently disabled the new head. `backend/run_api.sh` now ignores it unless `VOXSHIELD_KEEP_MODELS=1`.
+2. After the Mac restarted, the shell no longer loaded the Bhashini keys, so Bhashini silently ran in **mock mode**. `run_api.sh` now loads `~/.config/bhashini.env`.
+3. Detectors are now loaded one at a time before the parallel pass, as hardening against import-lock deadlocks.
 
 # 2. DRUNIX layer
 
@@ -115,7 +189,7 @@ Language was detected correctly for every format (English 0.93–0.96; Hindi 0.7
 
 # 7. Known limitations (stated, not hidden)
 
-1. The live detector misses ElevenLabs (0/8) and the Gnani voice. DRUNIX can only share what the detector catches. Serving the DGX research model is the next step.
+1. Fakes in the style of In-the-Wild remain the head's weak spot when unseen (AUC 0.82), though the older detectors still catch them (95%). Real Indian speech is still wrongly flagged 3/40, Marathi most often. Next step: retraining on the DGX with phone-codec Indic data.
 2. The multi-organisation network runs on the in-memory ledger. A live DRUNIX run needs sandbox access; the deploy script is ready.
-3. Language ID is weak for Assamese, Gujarati and Malayalam, and Bhashini's language detection mislabels Indian-accented English as Malayalam.
-4. All tests ran on one 8 GB laptop with small labelled samples (60 + 60 clips), so these are prototype numbers, not production accuracy.
+3. Language ID is weak for Assamese and Punjabi, and Bhashini's language detection mislabels Indian-accented English as Malayalam (Whisper's language is used instead). Speaker verification is decision support only (EER 14%).
+4. All tests ran on one 8 GB laptop: 60 + 60 + 250 + 130 labelled clips plus 2,170 training clips. These are prototype numbers, not production accuracy.

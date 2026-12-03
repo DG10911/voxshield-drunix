@@ -13,16 +13,16 @@ call audio ─► VoxShield /api/analyze (on-prem) ─► verdict + scores + lan
 
 | Bank | Audio | VoxShield (live) | Registry before acting | Shared? |
 |---|---|---|---|---|
-| A | AI voice note, Hindi "family emergency" | SYNTHETIC 0.75 | no match | ✔ signal |
-| B | **same AI voice**, different script ("digital arrest") | SYNTHETIC 0.75 | **MATCH 0.914** → step-up | ✔ |
-| C | **same AI voice engine, Tamil** ("bank officer") | SYNTHETIC 0.75 | **MATCH 0.797** → step-up | ✔ |
-| C | different AI voice, English KYC/OTP scam | SYNTHETIC 0.97 | no match (correct) | ✔ |
-| B | real human customer, Hindi (IndicVoices) | HUMAN 0.39 | no match | ✘ policy keeps it private |
-| A | Gnani AI voice | HUMAN 0.36, **missed by the detector** | no match | ✘ |
+| A | AI voice note, Hindi "family emergency" | SYNTHETIC 0.81 | no match | ✔ signal |
+| B | **same AI voice**, different script ("digital arrest") | SYNTHETIC 0.83 | **MATCH 0.914** → step-up | ✔ |
+| C | **same AI voice engine, Tamil** ("bank officer") | SYNTHETIC 0.81 | **MATCH 0.797** → step-up | ✔ |
+| C | different AI voice, English KYC/OTP scam | SYNTHETIC 0.99 | no match (correct) | ✔ |
+| B | real human customer, Hindi (IndicVoices) | HUMAN 0.20 | no match | ✘ policy keeps it private |
+| A | Gnani AI voice, **clip held out from detector training** | SYNTHETIC 0.75 | no match | ✔ |
 
-The last row is a real limitation, kept on purpose. DRUNIX can only share what the detector catches, and the live detector misses this commercial Indian TTS. Closing that gap is on the roadmap.
+*An earlier run with the previous detector missed the Gnani voice (HUMAN 0.36). After adding the XLS-R embedding head (`docs/SYSTEM_TEST_REPORT.md`, §1b), it's caught. The clip shown here was held out from training, so the catch is a fair test.*
 
-All 6 records were signed in Python and verified by the JavaScript chaincode. The regulator saw `6 verdicts · SYNTHETIC 4 · HUMAN 2 · by language and bank`, with no fingerprints. An edited record was flagged by `VerifyRecord`.
+All 6 records were signed in Python and verified by the JavaScript chaincode. The regulator saw `6 verdicts · SYNTHETIC 5 · HUMAN 1 · by language and bank`, with no fingerprints. An edited record was flagged by `VerifyRecord`.
 
 ## Fingerprint quality (live model, measured)
 Calibrated on 540 Gnani AI-voice clips (54 voices, 10 languages) after a G.711 phone-codec round trip. Config: `backend/artifacts/fingerprint_config_live.json`, threshold 58/256 bits.

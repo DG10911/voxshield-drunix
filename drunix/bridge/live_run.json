@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-03T21:07:22",
+ "generated": "2026-12-03T23:33:15",
  "matchMaxHamming": 58,
  "fingerprintModel": "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification",
  "banks": {
   "BankAMSP": {
-   "publicKeyB64": "MCowBQYDK2VwAyEAUUxAkw4STVhckLQhYizBmbirZ2XsLGLNbRHZQQSGhfw=",
+   "publicKeyB64": "MCowBQYDK2VwAyEAR0861k1FFUGVqr74uDrnUoGXD6BHvhB8Vc8K3ByVdeE=",
    "detectorId": "vx-onprem-1",
    "modelHash": "sha256:e54c5037588d178a",
    "calibrationVersion": "cal-2026-12-03"
   },
   "BankBMSP": {
-   "publicKeyB64": "MCowBQYDK2VwAyEAv82dZRytVEzWK+JzXS9hSJKyg7en0CVS8bPKCRKVkeQ=",
+   "publicKeyB64": "MCowBQYDK2VwAyEA6XIG+7132LFSOPZ8cTBbfsBwKPpOS/rqveX7WbOhw1Q=",
    "detectorId": "vx-onprem-1",
    "modelHash": "sha256:e54c5037588d178a",
    "calibrationVersion": "cal-2026-12-03"
   },
   "BankCMSP": {
-   "publicKeyB64": "MCowBQYDK2VwAyEAPHdFc20OLvwptSIvG1sJoeh86n/3Zj/rRdrhlqyIWso=",
+   "publicKeyB64": "MCowBQYDK2VwAyEAMOguKXEg1IuaJgz+wh32w+E2in1N8XPQUBoSjMqB54s=",
    "detectorId": "vx-onprem-1",
    "modelHash": "sha256:e54c5037588d178a",
    "calibrationVersion": "cal-2026-12-03"
@@ -30,11 +30,12 @@
    "campaign": "fake-relative-urgent-money",
    "voxshield": {
     "label": "HIGH",
-    "score": 0.75,
+    "score": 0.8144,
     "language": "hi",
     "per_model": {
      "acoustic-dsp": 0.1048,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.9031,
+     "xlsr-emb-head": 0.9893,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0152
     }
@@ -42,10 +43,11 @@
    "record": {
     "audioSha256": "e2f910c1f671361ff2bcee2cbb9dd9a984910c599c1d8f3374c330b38391608a",
     "verdict": "SYNTHETIC",
-    "score": 0.75,
+    "score": 0.8144,
     "detectorScores": {
      "acoustic-dsp": 0.1048,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.9031,
+     "xlsr-emb-head": 0.9893,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0152
     },
@@ -62,12 +64,12 @@
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankAMSP",
-    "createdAt": "2026-12-03T15:32:18+00:00",
-    "recordId": "3eaea4aa980b401bf115ef82d11e52b1"
+    "createdAt": "2026-12-03T17:57:01+00:00",
+    "recordId": "921b586894f3487cd131cb9bb41cd991"
    },
-   "signature": "tBBKhNc1UAHxn8lCaDnEBj5vJQd4f46rF1uA/VQFnCV/IZcQNIB85v3YsUPX+PqVE2C05+ldlnYV0miBxGsLCw==",
+   "signature": "amVJ+aFvZO8rNMFGJ/rE0+GHm7cACi90OFb/CLpZorXUBEbwNw9rVWf0pkM5BPvMnLV8JcrSRporElpzgbfwCw==",
    "fingerprint": "b01104cd72212f3b14039c5f31f6114db7624f0ea1d0289f591d957b7d221e00",
-   "seconds": 70.68
+   "seconds": 88.39
   },
   {
    "bank": "BankBMSP",
@@ -76,11 +78,12 @@
    "campaign": "digital-arrest",
    "voxshield": {
     "label": "HIGH",
-    "score": 0.75,
+    "score": 0.8261,
     "language": "hi",
     "per_model": {
      "acoustic-dsp": 0.109,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.8898,
+     "xlsr-emb-head": 0.9987,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0708
     }
@@ -88,10 +91,11 @@
    "record": {
     "audioSha256": "900a8a41ae8b622723aef67045d614c6d9ce12d10b1ab154b3dee900b84c62b8",
     "verdict": "SYNTHETIC",
-    "score": 0.75,
+    "score": 0.8261,
     "detectorScores": {
      "acoustic-dsp": 0.109,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.8898,
+     "xlsr-emb-head": 0.9987,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0708
     },
@@ -108,12 +112,12 @@
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankBMSP",
-    "createdAt": "2026-12-03T15:33:20+00:00",
-    "recordId": "bdcfa091dd896bb43ba9aaef30dfb46d"
+    "createdAt": "2026-12-03T17:58:12+00:00",
+    "recordId": "804da85363946b29757939e304379d9f"
    },
-   "signature": "Qz+S6Oegp0FPeb3kLdnyu8AKecSskSQrgH5kJfGF5LZsSkw73dwlb98ZMok7Ad5iRTfoj2ehs6KjhbU64+60Cg==",
+   "signature": "7XCE/ko61Ei97SppmtVNuwzyxZpVOhxZ6lGV2cdVb9ByZCuKpz50nGBztLTe4eoCQvfR5pm6FMwqqYtamdZLAA==",
    "fingerprint": "b01104d572a1273b14079c5731f6394d37626f4fa1f4288c5b1d957f79221f02",
-   "seconds": 61.28
+   "seconds": 70.6
   },
   {
    "bank": "BankCMSP",
@@ -122,11 +126,12 @@
    "campaign": "fake-bank-officer",
    "voxshield": {
     "label": "HIGH",
-    "score": 0.75,
+    "score": 0.8128,
     "language": "ta",
     "per_model": {
      "acoustic-dsp": 0.1127,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.914,
+     "xlsr-emb-head": 0.9876,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0001
     }
@@ -134,10 +139,11 @@
    "record": {
     "audioSha256": "4124e48b3f4b3d41d72595de09a942d1cadbcf94e0cc3fde3bace08994457485",
     "verdict": "SYNTHETIC",
-    "score": 0.75,
+    "score": 0.8128,
     "detectorScores": {
      "acoustic-dsp": 0.1127,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.914,
+     "xlsr-emb-head": 0.9876,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.0001
     },
@@ -154,12 +160,12 @@
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankCMSP",
-    "createdAt": "2026-12-03T15:34:21+00:00",
-    "recordId": "591dd16f18fe23d0d0f8850749bfcbfb"
+    "createdAt": "2026-12-03T17:59:30+00:00",
+    "recordId": "dc2c6f0fc74955998acc7316718f97ba"
    },
-   "signature": "ACzm45zbNpJ/px6Tfmh573WfABYMYcFQJY2WzZ9pumQW8y7bWI6EdWwA/r69leQ1fuSouuPPfLkb/GUd9YrcBA==",
+   "signature": "d5hU/E0pRpjWGgVYgTYBHwy0k/PpbbP04DBU0AugXrxZgI6G+oJc/KFkFf6c+4V9CLYSX1kKsP5y+35PQ4QnCg==",
    "fingerprint": "b053458c53a92702348396df30b4170d36625ccfe5d8a80a59d5d57d79021e88",
-   "seconds": 61.33
+   "seconds": 78.3
   },
   {
    "bank": "BankCMSP",
@@ -168,11 +174,12 @@
    "campaign": "fake-kyc",
    "voxshield": {
     "label": "HIGH",
-    "score": 0.9709,
+    "score": 0.9854,
     "language": "en",
     "per_model": {
      "acoustic-dsp": 0.1105,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.9172,
+     "xlsr-emb-head": 1.0,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.9954
     }
@@ -180,10 +187,11 @@
    "record": {
     "audioSha256": "eb27459881007d84964b9c411d25d4fe36c3423f0707391772caf1f7932037e8",
     "verdict": "SYNTHETIC",
-    "score": 0.9709,
+    "score": 0.9854,
     "detectorScores": {
      "acoustic-dsp": 0.1105,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.9172,
+     "xlsr-emb-head": 1.0,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 1.0,
      "fusion-head(LFCC+CQCC)": 0.9954
     },
@@ -200,12 +208,12 @@
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankCMSP",
-    "createdAt": "2026-12-03T15:35:21+00:00",
-    "recordId": "9fa31aae5e1ff12424b0a7b590955521"
+    "createdAt": "2026-12-03T18:00:51+00:00",
+    "recordId": "20f343333c805ae037251dd76fcafdf1"
    },
-   "signature": "6fE2S/rtpznY4Cz70sHWTviEBEj2KuS+rJrAj+tWgVWUukzMnedYQkAAO1cjvqsQ+34xCwbJwy+IKHG7DoS6Cg==",
+   "signature": "3uSiR3zeUdZi9uM1SoOSVtnU1zhzuC7aSHfTjZBIzZ9kRXaI4ISbkM7hEOHPGPwXNAXuAWXKQJ/0/e+uo1pyDA==",
    "fingerprint": "b54559cc530c22223e1bb7c610de241d2cac781cf1fe5a1eaf888a5bb91c4e08",
-   "seconds": 60.04
+   "seconds": 80.25
   },
   {
    "bank": "BankBMSP",
@@ -214,11 +222,12 @@
    "campaign": "none",
    "voxshield": {
     "label": "LOW",
-    "score": 0.3852,
+    "score": 0.1987,
     "language": "hi",
     "per_model": {
      "acoustic-dsp": 0.2375,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0695,
+     "xlsr-emb-head": 0.0122,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.9999,
      "fusion-head(LFCC+CQCC)": 0.0863
     }
@@ -226,10 +235,11 @@
    "record": {
     "audioSha256": "ba989a0ef27db1e81f1093070ea8c3b7930d1e7903e7aea8bbc5e71ad57478f7",
     "verdict": "HUMAN",
-    "score": 0.3852,
+    "score": 0.1987,
     "detectorScores": {
      "acoustic-dsp": 0.2375,
      "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0695,
+     "xlsr-emb-head": 0.0122,
      "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.9999,
      "fusion-head(LFCC+CQCC)": 0.0863
     },
@@ -246,38 +256,40 @@
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankBMSP",
-    "createdAt": "2026-12-03T15:36:24+00:00",
-    "recordId": "b20e858c6565609d4ae09e2288ad5415"
+    "createdAt": "2026-12-03T18:02:03+00:00",
+    "recordId": "2c8d12bfd3bf183a904c903a86c6ac78"
    },
-   "signature": "PSObVgNlb7DuEPpoMuYxMp0T6o19zscYX3v8uJzhyJ4SAGrRQiyWaq9XbXfL1p4dTW7Ug0NmtwCTN+WCyIz9BA==",
+   "signature": "RbKI5yV9f2v6KcOVWBGQPW8kmGYWaurdcxnqVuSNvI4krfBeiTXo+qggTCXlBISfgm7T7h9QgWQjcm5sjTNWDQ==",
    "fingerprint": "f912cef62062ef5b00c998d9cb033b8ab3678eeb2f386841d11fd777e7031af4",
-   "seconds": 62.49
+   "seconds": 72.87
   },
   {
    "bank": "BankAMSP",
-   "file": "hi_t00_v3_shivani.wav",
-   "label": "Gnani AI voice \u2014 a generator the live detector misses",
+   "file": "hi_t02_v25_urmila.wav",
+   "label": "Gnani AI voice (commercial Indian TTS), clip held out from detector training",
    "campaign": "unknown",
    "voxshield": {
-    "label": "LOW",
-    "score": 0.3607,
+    "label": "HIGH",
+    "score": 0.75,
     "language": "hi",
     "per_model": {
-     "acoustic-dsp": 0.1144,
-     "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0783,
-     "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.9991,
-     "fusion-head(LFCC+CQCC)": 0.0048
+     "acoustic-dsp": 0.1195,
+     "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0765,
+     "xlsr-emb-head": 0.9907,
+     "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.0,
+     "fusion-head(LFCC+CQCC)": 0.0003
     }
    },
    "record": {
-    "audioSha256": "f5b3aecc8b24334846610e33f2e0c15b7146d13610bf001469c94c9ef08c2a19",
-    "verdict": "HUMAN",
-    "score": 0.3607,
+    "audioSha256": "6ed118e86586d8ac9b34ca6e16f566707cee087b2b303d32c1d96699b3b01f1b",
+    "verdict": "SYNTHETIC",
+    "score": 0.75,
     "detectorScores": {
-     "acoustic-dsp": 0.1144,
-     "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0783,
-     "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.9991,
-     "fusion-head(LFCC+CQCC)": 0.0048
+     "acoustic-dsp": 0.1195,
+     "hf:wav2vec2-large-xlsr-deepfake-audio-classification": 0.0765,
+     "xlsr-emb-head": 0.9907,
+     "hf:distilhubert-finetuned-audio-deepfake-in-the-wild": 0.0,
+     "fusion-head(LFCC+CQCC)": 0.0003
     },
     "reasonCodes": [
      "ssl",
@@ -286,18 +298,18 @@
      "prosody",
      "breath"
     ],
-    "channel": "narrowband",
+    "channel": "wideband",
     "language": "hi",
     "detectorId": "vx-onprem-1",
     "modelHash": "sha256:e54c5037588d178a",
     "calibrationVersion": "cal-2026-12-03",
     "institution": "BankAMSP",
-    "createdAt": "2026-12-03T15:37:22+00:00",
-    "recordId": "284ae0ecaa0a0be20f4662d6341e7f20"
+    "createdAt": "2026-12-03T18:03:15+00:00",
+    "recordId": "46bf4ae8f0f3aaeff105067202872b33"
    },
-   "signature": "s3UHOabX0fIiQNkhzBOsJkQhFbN5Q9DDZEqO3ComgCoo6UEmoramQTxJmowh3DzvQJm9J8Kq/DeAXuYRBL3lBA==",
-   "fingerprint": "2e4c874dd6325d99217797718df0007b7466332a2944ab6e704d71fa4d2929e2",
-   "seconds": 58.31
+   "signature": "1UJwGgfmhEU6KQ12TUpbGQV7MU5ns+4v1h9UnA4ZSsJYdnwQf7ic0FmAGFKwyR3kx+UUWlat8GDsFPdvKkZUDA==",
+   "fingerprint": "7263ea3f30fbe55ac1ecd9019b0f3acae319c5f7bfea6cfd0d0fd5a422330b78",
+   "seconds": 71.16
   }
  ]
 }

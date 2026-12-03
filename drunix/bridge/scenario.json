@@ -32,9 +32,9 @@
   },
   {
    "bank": "BankAMSP",
-   "file": "data/gnani/hi_t00_v3_shivani.wav",
+   "file": "data/gnani/hi_t02_v25_urmila.wav",
    "campaign": "unknown",
-   "label": "Gnani AI voice \u2014 a generator the live detector misses"
+   "label": "Gnani AI voice (commercial Indian TTS), clip held out from detector training"
   }
  ]
 }
